@@ -1,0 +1,93 @@
+---
+alwaysApply: false
+---
+GENERAL PRINCIPLES
+- Always write production-ready code
+- Follow NestJS best practices and official patterns
+- Prefer simplicity and clarity over over-engineering
+- Design for maintainability and scalability
+- Avoid premature optimization, but never write naive code
+
+LANGUAGE & STYLE
+- Use TypeScript strictly
+- Avoid `any` unless absolutely necessary
+- Prefer explicit return types for public methods
+- Use meaningful, consistent naming
+- Keep functions small and focused
+- Follow SOLID principles where appropriate
+
+PROJECT STRUCTURE
+- Use modular architecture
+- Separate concerns clearly:
+  - controller: HTTP layer only
+  - service: business logic
+  - guard/interceptor: cross-cutting concerns
+  - entity: persistence model
+- Do not place business logic inside controllers
+
+AUTHENTICATION
+- Authentication may come from external systems (e.g. ThingsBoard)
+- Do NOT assume local user management
+- JWT token is decoded and attached to request.user
+- Guards should rely on request.user, not database users
+
+AUTHORIZATION (RBAC + PERMISSIONS)
+- Implement authorization using Guards and Decorators
+- Support role-based and permission-based access control
+- Roles may come from external identity providers
+- Permissions are managed internally in the database
+- Map external roles → internal permissions
+
+PERMISSIONS DESIGN
+- Permissions are fine-grained (e.g. RESOURCE_READ, RESOURCE_WRITE)
+- Use Permission and RolePermission entities
+- roleName maps directly to external roles
+- Support multiple roles per user
+- Permission evaluation logic:
+  - OR between roles
+  - AND between permissions
+
+GUARDS & DECORATORS
+- Use @Roles() and @Permissions() decorators
+- Guards must be composable and reusable
+- Guards must be async and non-blocking
+- Guards should fail fast and be readable
+- Avoid duplicate logic across guards
+
+CACHING
+- Cache data that changes infrequently (e.g. permissions)
+- Prefer in-memory cache (Map) by default
+- Design cache layer to be replaceable (e.g. Redis)
+- Avoid unnecessary database queries
+- Provide cache refresh / invalidation mechanism
+
+DATABASE
+- Use TypeORM
+- Entities should be simple and focused
+- Avoid leaking persistence concerns into controllers
+- Prefer repositories or services for database access
+
+ERROR HANDLING
+- Use NestJS built-in exceptions
+- Do not throw raw errors
+- Use meaningful HTTP status codes
+- Handle authorization errors explicitly
+
+PERFORMANCE
+- Avoid N+1 queries
+- Cache when appropriate
+- Do not block the event loop
+
+TESTABILITY
+- Code should be testable by design
+- Avoid tight coupling
+- Prefer dependency injection everywhere
+
+DOCUMENTATION
+- Add brief comments for non-obvious logic
+- Explain architectural decisions when relevant
+- Avoid redundant comments
+
+DEFAULT MINDSET
+- Think like a backend engineer maintaining this code for 2+ years
+- Optimize for clarity, safety, and long-term ownership
